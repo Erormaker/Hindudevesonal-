@@ -81,9 +81,9 @@ export const ReelsFeedScreen: React.FC<ReelsFeedScreenProps> = ({
   // Swipe down on the top header to refresh the feed
   const headerPanResponder = useRef(
     PanResponder.create({
-      onMoveShouldSetPanResponder: (_, gestureState) =>
+      onMoveShouldSetPanResponder: (_: unknown, gestureState: { dy: number; dx: number }) =>
         gestureState.dy > 16 && Math.abs(gestureState.dy) > Math.abs(gestureState.dx),
-      onPanResponderRelease: (_, gestureState) => {
+      onPanResponderRelease: (_: unknown, gestureState: { dy: number }) => {
         if (gestureState.dy > 40) {
           onRefresh();
         }
@@ -192,7 +192,7 @@ export const ReelsFeedScreen: React.FC<ReelsFeedScreenProps> = ({
         >
           <View style={styles.logoRow}>
             <Image
-              source={require('../../assets/logo.jpg')}
+              source={{ uri: '/logo.jpg' }}
               style={styles.logoEmblem}
               resizeMode="cover"
             />
@@ -243,7 +243,7 @@ export const ReelsFeedScreen: React.FC<ReelsFeedScreenProps> = ({
           <FlatList
             ref={listRef}
             data={videos}
-            keyExtractor={(item) => item.video_id}
+            keyExtractor={(item: VideoItem) => item.video_id}
             style={{ height: feedHeight }}
             renderItem={renderItem}
             refreshControl={
@@ -263,7 +263,7 @@ export const ReelsFeedScreen: React.FC<ReelsFeedScreenProps> = ({
             viewabilityConfig={viewabilityConfig}
             onEndReached={onLoadMore}
             onEndReachedThreshold={0.4}
-            getItemLayout={(_, index) => ({
+            getItemLayout={(_: unknown, index: number) => ({
               length: feedHeight,
               offset: feedHeight * index,
               index,

@@ -9,7 +9,6 @@ import {
   View,
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { WebView } from 'react-native-webview';
 import { TranslationStrings } from '../i18n/translations';
 import { COLORS } from '../theme/colors';
 import { VideoItem } from '../types/video';
@@ -165,27 +164,6 @@ export const YouTubeReelPlayer: React.FC<YouTubeReelPlayerProps> = ({
             }}
           />
         )
-      ) : null}
-
-      {Platform.OS !== 'web' && !hasError ? (
-        isActive ? (
-          <WebView
-            source={{
-              uri: isAuthorizedMp4 && video.mp4_url ? video.mp4_url : embedSrc,
-            }}
-            style={styles.nativeWebView}
-            allowsInlineMediaPlayback
-            mediaPlaybackRequiresUserAction={false}
-            javaScriptEnabled
-            domStorageEnabled
-            scrollEnabled={false}
-            onLoadEnd={() => setIsLoading(false)}
-            onError={() => {
-              setIsLoading(false);
-              setHasError(true);
-            }}
-          />
-        ) : null
       ) : null}
 
       {/* Transparent tap overlay: play/pause badge only appears when active reel is tapped by user */}

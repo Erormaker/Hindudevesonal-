@@ -108,7 +108,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </View>
             <Switch
               value={preferences.autoplay}
-              onValueChange={(val) =>
+              onValueChange={(val: boolean) =>
                 onUpdatePreferences({ ...preferences, autoplay: val })
               }
               trackColor={{ false: '#334155', true: COLORS.saffron }}
@@ -123,7 +123,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
             </View>
             <Switch
               value={preferences.mutedByDefault}
-              onValueChange={(val) =>
+              onValueChange={(val: boolean) =>
                 onUpdatePreferences({ ...preferences, mutedByDefault: val })
               }
               trackColor={{ false: '#334155', true: COLORS.saffron }}

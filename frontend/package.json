@@ -1,30 +1,24 @@
 {
-  "name": "frontend",
+  "name": "bhaktireels-frontend",
   "version": "1.0.0",
-  "main": "index.ts",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 8082",
+    "build": "vite build",
+    "preview": "vite preview --port 8082"
+  },
   "dependencies": {
-    "@expo/vector-icons": "^15.0.2",
-    "expo": "~58.1.3",
-    "expo-file-system": "~58.0.18",
-    "expo-linear-gradient": "~58.0.4",
-    "expo-sharing": "~58.0.24",
-    "expo-status-bar": "~58.0.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "react-native": "0.88.2",
-    "react-native-safe-area-context": "~5.11.1",
-    "react-native-web": "^0.21.4",
-    "react-native-webview": "14.0.1"
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-icons": "^5.5.0",
+    "react-native-web": "^0.21.4"
   },
   "devDependencies": {
-    "@types/react": "~19.3.0",
-    "typescript": "~6.0.3"
-  },
-  "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
-  },
-  "private": true
+    "@types/react": "^19.1.0",
+    "@types/react-dom": "^19.1.0",
+    "@vitejs/plugin-react": "^4.5.2",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
 }

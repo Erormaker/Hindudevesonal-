@@ -1,5 +1,4 @@
 import { Linking, Platform } from 'react-native';
-import * as Sharing from 'expo-sharing';
 import { VideoItem } from '../types/video';
 import { TemporaryVideoManager } from './tempVideoManager';
 
@@ -144,37 +143,6 @@ export async function shareMp4FileForWhatsAppStatus(
       else if (mgrStage === 'validating') options?.onStage?.('validating');
     },
   });
-
-  // Android & iOS native implementation: share temporary file URI with video/mp4 MIME type
-  if (Platform.OS !== 'web') {
-    if (!prepared.localUri) {
-      throw new Error(msgs?.invalidMp4File || 'Temporary MP4 file path is missing.');
-    }
-    const canShare = await Sharing.isAvailableAsync();
-    if (!canShare) {
-      return {
-        status: 'unsupported',
-        message:
-          msgs?.fileShareUnsupported ||
-          'Native file sharing is unavailable on this device.',
-      };
-    }
-
-    options?.onStage?.('sharing');
-    await Sharing.shareAsync(prepared.localUri, {
-      mimeType: 'video/mp4',
-      UTI: 'public.mpeg-4',
-      dialogTitle: video.title,
-    });
-    options?.onStage?.('opened');
-
-    return {
-      status: 'shared',
-      message:
-        msgs?.waStatusSuccess ||
-        'Select WhatsApp → My Status in your device share sheet to post the MP4 video.',
-    };
-  }
 
   // Web implementation: Web Share API with File attachment
   if (typeof navigator === 'undefined' || !prepared.file || !prepared.blob) {

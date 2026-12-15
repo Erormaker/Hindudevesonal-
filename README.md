@@ -124,7 +124,7 @@ This repository is pre-configured for **one-click Vercel deployment** (`vercel.j
 
 1. Import `https://github.com/Erormaker/Hindudevesonal-` in Vercel.
 2. Keep the **Root Directory** as `.` (the repository root). Vercel will automatically:
-   - Build the Expo Web frontend (`cd frontend && npm install && npx expo export --platform web`) into `frontend/dist`.
+   - Build the Vite + React Native Web frontend (`cd frontend && npm install && npm run build`) into `frontend/dist`.
    - Serve the FastAPI backend at `/api/*` via `api/index.py`.
 3. *(Optional)* In Vercel **Project Settings → Environment Variables**, add `YOUTUBE_API_KEY` (or `AUTHORIZED_MP4_FEED_URL`).
 4. Click **Deploy**.

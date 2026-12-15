@@ -7,7 +7,9 @@ import {
 } from '../types/video';
 
 function resolveApiBaseUrl(): string {
-  const envUrl = process.env.EXPO_PUBLIC_API_URL?.trim();
+  const envUrl = (
+    (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.VITE_API_URL || ''
+  ).trim();
   if (envUrl && !envUrl.includes('localhost') && !envUrl.includes('127.0.0.1')) {
     return envUrl.replace(/\/+$/, '');
   }
