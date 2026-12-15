@@ -118,12 +118,13 @@ HinduApp/
 
 ---
 
-## Production Deployment
+## Production Deployment (Vercel)
 
-1. **Backend**: Deploy `backend/` to any Python ASGI host (Render, Railway, Fly.io, Cloud Run, or a VPS with `uvicorn app.main:app --host 0.0.0.0 --port $PORT`). Set `YOUTUBE_API_KEY` and `CORS_ORIGINS` (your frontend domain) in environment variables.
-2. **Frontend**: Build the static web bundle:
-   ```powershell
-   cd frontend
-   EXPO_PUBLIC_API_URL=https://your-api-domain.com npx expo export --platform web
-   ```
-   Deploy the generated `frontend/dist/` directory to Vercel, Netlify, Cloudflare Pages, or any static CDN.
+This repository is pre-configured for **one-click Vercel deployment** (`vercel.json` + `api/index.py` + `requirements.txt`):
+
+1. Import `https://github.com/Erormaker/Hindudevesonal-` in Vercel.
+2. Keep the **Root Directory** as `.` (the repository root). Vercel will automatically:
+   - Build the Expo Web frontend (`cd frontend && npm install && npx expo export --platform web`) into `frontend/dist`.
+   - Serve the FastAPI backend at `/api/*` via `api/index.py`.
+3. *(Optional)* In Vercel **Project Settings → Environment Variables**, add `YOUTUBE_API_KEY` (or `AUTHORIZED_MP4_FEED_URL`).
+4. Click **Deploy**.

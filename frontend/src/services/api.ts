@@ -29,6 +29,13 @@ function resolveApiBaseUrl(): string {
     }
   }
 
+  if (Platform.OS === 'web' && typeof window !== 'undefined' && window.location) {
+    const host = window.location.hostname;
+    if (host && host !== 'localhost' && host !== '127.0.0.1') {
+      return window.location.origin.replace(/\/+$/, '');
+    }
+  }
+
   return (envUrl || 'http://localhost:8000').replace(/\/+$/, '');
 }
 
