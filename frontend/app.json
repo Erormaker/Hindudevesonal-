@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "BhaktiReels - Hindu Devotional Reels",
+    "slug": "bhaktireels",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/logo.jpg",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#070B1E",
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/logo.jpg",
+      "name": "BhaktiReels - Hindu Devotional Reels",
+      "themeColor": "#0B1026",
+      "backgroundColor": "#070B1E"
+    }
+  }
+}
